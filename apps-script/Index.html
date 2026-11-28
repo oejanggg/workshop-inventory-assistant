@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.35; margin: 0; padding: 12px; max-width: 700px; margin-inline: auto; background: #fff; color: #1a1a1a; }
+  h1 { font-size: 21px; margin: 2px 0 4px; }
+  h2 { font-size: 17px; margin: 20px 0 8px; }
+  .sub { font-size: 15px; color: #444; margin-bottom: 10px; }
+  label.big { display: block; font-weight: bold; margin-bottom: 4px; font-size: 15px; }
+  input[type=text], input[type=password] { width: 100%; font-size: 17px; padding: 10px; border: 2px solid #666; border-radius: 8px; background: #fff; color: #000; }
+  .btn { display: block; width: 100%; font-size: 17px; font-weight: bold; padding: 12px; border: 0; border-radius: 10px; background: #185FA5; color: #fff; cursor: pointer; margin-bottom: 10px; }
+  .btn.sec { background: #fff; color: #185FA5; border: 2px solid #185FA5; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 0 14px; }
+  .tile { padding: 12px 4px; border: 2px solid #185FA5; border-radius: 10px; background: #EAF2FB; color: #0C447C; cursor: pointer; text-align: center; font-size: 14px; font-weight: bold; font-family: inherit; }
+  .tile .n { display: block; font-size: 26px; line-height: 1.1; }
+  .total { background: #185FA5; color: #fff; border-radius: 12px; padding: 12px; text-align: center; margin: 6px 0 10px; font-size: 15px; }
+  .total .n { font-size: 34px; font-weight: bold; display: block; line-height: 1.1; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
+  .seg button { font-size: 14px; padding: 9px 2px; border: 2px solid #888; border-radius: 10px; background: #fff; color: #1a1a1a; cursor: pointer; font-weight: bold; }
+  .seg button.on { background: #185FA5; border-color: #185FA5; color: #fff; }
+  .bar { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+  .bar .btn { width: auto; padding: 8px 14px; font-size: 15px; margin: 0; }
+  .crumb { font-size: 16px; font-weight: bold; }
+  #status { font-size: 15px; font-weight: bold; margin: 10px 0; }
+  #err { color: #A32D2D; font-weight: bold; margin: 6px 0; font-size: 15px; }
+  .card { border: 2px solid #ccc; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .card .name { font-size: 17px; font-weight: bold; margin-bottom: 5px; }
+  .badge { display: inline-block; font-size: 14px; font-weight: bold; padding: 3px 10px; border-radius: 8px; margin-bottom: 6px; }
+  .b-Ready { background: #C0DD97; color: #173404; }
+  .b-Belum { background: #FAC775; color: #412402; }
+  .b-Rusak { background: #F7C1C1; color: #501313; }
+  .b-none { background: #D3D1C7; color: #2C2C2A; }
+  .line { margin: 2px 0; font-size: 15px; }
+  .line b { display: inline-block; min-width: 82px; color: #444; }
+  .code { font-size: 12px; color: #666; margin-top: 6px; }
+  .spec { font-size: 13px; color: #444; margin-top: 4px; }
+  a.foto { display: inline-block; margin-top: 6px; font-size: 15px; font-weight: bold; color: #185FA5; }
+  label.rem { display: flex; gap: 8px; align-items: center; margin: 8px 0 10px; font-size: 15px; }
+  label.rem input { width: 20px; height: 20px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 14px; }
+  .row .lb { flex: 0 0 40%; }
+  .row .tr { flex: 1; background: #EEE; border-radius: 6px; height: 22px; display: flex; overflow: hidden; }
+  .row .fl { height: 100%; background: #378ADD; }
+  .row .ct { flex: 0 0 34px; text-align: right; font-weight: bold; }
+  .row.tap { cursor: pointer; }
+  .row.tap .lb { color: #185FA5; text-decoration: underline; }
+  .f-Ready { background: #639922 !important; }
+  .f-Belum { background: #EF9F27 !important; }
+  .f-Rusak { background: #E24B4A !important; }
+  .f-none { background: #B4B2A9 !important; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; margin: 4px 0 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .note { font-size: 13px; color: #555; margin: 4px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- LAYAR 0: KATA SANDI -->
+<div id="gate">
+  <h1>Cari barang</h1>
+  <div class="sub">Masukkan kata sandi dari kantor.</div>
+  <label class="big" for="pass">Kata sandi</label>
+  <input id="pass" type="password" autocomplete="off">
+  <label class="rem"><input id="remember" type="checkbox" checked> Ingat di HP ini</label>
+  <div id="err"></div>
+  <button class="btn" id="enter">MASUK</button>
+</div>
+
+<!-- LAYAR 1: BERANDA -->
+<div id="home" hidden>
+  <h1>Cari barang</h1>
+  <div class="total"><span class="n" id="totalN">-</span>barang tercatat</div>
+  <div class="tiles" id="tiles"></div>
+  <button class="btn" id="toSearch">Cari barang</button>
+  <button class="btn sec" id="toDash">Dashboard (statistik lengkap)</button>
+  <div class="note">Ketuk kotak angka untuk melihat daftar barang di kelompok itu.</div>
+</div>
+
+<!-- LAYAR 2: DASHBOARD -->
+<div id="dash" hidden>
+  <div class="bar"><button class="btn sec" id="backDash">&larr; Beranda</button><span class="crumb">Dashboard</span></div>
+  <div class="note">Ketuk baris yang bergaris bawah untuk melihat daftar barangnya.</div>
+  <div id="dashBody"></div>
+</div>
+
+<!-- LAYAR 3: CARI / HASIL -->
+<div id="results" hidden>
+  <div class="bar"><button class="btn sec" id="back">&larr; Kembali</button><span class="crumb" id="crumb"></span></div>
+  <label class="big" for="q2">Cari nama, merek, ukuran, daya</label>
+  <input id="q2" type="text" autocomplete="off" placeholder="contoh: motor 55 kw">
+  <div class="note">Contoh: <b>valve 4 inci</b>, <b>teco 15 hp</b>, <b>boiler 2 ton</b>, <b>pompa inlet 3</b>, <b>45 m3/jam</b></div>
+  <div style="height:8px"></div>
+  <button class="btn" id="go2">CARI</button>
+  <h2>Tampilkan yang:</h2>
+  <div class="seg" id="seg">
+    <button class="on" data-r="">Semua</button>
+    <button data-r="Ready">Siap pakai</button>
+    <button data-r="Belum siap">Belum siap</button>
+    <button data-r="Rusak">Rusak</button>
+  </div>
+  <div id="status"></div>
+  <div id="list"></div>
+</div>
+
+<script>
+  var pass = '', readiness = '', filt = {}, prevView = 'home', statsData = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var GROUPS = [
+    ['Mesin Besar', 'Mesin Besar'], ['Valve & Piping', 'Valve & Pipa'], ['Motor & Pompa', 'Motor & Pompa'],
+    ['Kelistrikan', 'Listrik'], ['Storage', 'Tangki'], ['Utilitas', 'Lain-lain']
+  ];
+  var GLABEL = {}; GROUPS.forEach(function (g) { GLABEL[g[0]] = g[1]; });
+  var LOC = { 'GD-DALAM': 'Gudang dalam', 'GD-DEPAN': 'Gudang depan', 'DEPAN-KANTOR': 'Depan kantor', 'LUAR-GUDANG': 'Luar gudang', 'TANGGA-KANTOR': 'Tangga kantor' };
+  function locName(c) { return LOC[c] || c; }
+
+  function getPass() { try { return localStorage.getItem('inv_pass') || ''; } catch (e) { return ''; } }
+  function savePass(p, keep) { try { if (keep) localStorage.setItem('inv_pass', p); else localStorage.removeItem('inv_pass'); } catch (e) {} }
+
+  function show(which) {
+    ['gate', 'home', 'dash', 'results'].forEach(function (n) { $(n).hidden = (n !== which); });
+    window.scrollTo(0, 0);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+
+  /* ---------- masuk ---------- */
+  function loadStats(p, done) {
+    google.script.run.withSuccessHandler(function (res) {
+      if (!res.ok) { done(res); return; }
+      statsData = res; done(res);
+    }).withFailureHandler(function () { done({ ok: false, error: 'Gagal terhubung. Coba lagi.' }); }).stats(p);
+  }
+  function enterHome(res) {
+    pass = pass; renderHome(res); show('home');
+  }
+
+  pass = getPass();
+  if (pass) {
+    show('gate'); $('err').textContent = 'Memuat...';
+    loadStats(pass, function (res) {
+      if (!res.ok) { savePass('', false); pass = ''; $('err').textContent = res.error; return; }
+      $('err').textContent = ''; renderHome(res); show('home');
+    });
+  } else { show('gate'); }
+
+  $('enter').onclick = function () {
+    var p = $('pass').value.trim();
+    if (!p) { $('err').textContent = 'Silakan isi kata sandi.'; return; }
+    $('err').textContent = 'Memeriksa...';
+    loadStats(p, function (res) {
+      if (!res.ok) { $('err').textContent = res.error; return; }
+      pass = p; savePass(p, $('remember').checked); $('err').textContent = ''; renderHome(res); show('home');
+    });
+  };
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('enter').click(); });
+
+  /* ---------- beranda ---------- */
+  function renderHome(res) {
+    $('totalN').textContent = res.total;
+    var t = $('tiles'); t.textContent = '';
+    res.groups.forEach(function (g) {
+      var b = el('button', 'tile');
+      b.appendChild(el('span', 'n', g.count));
+      b.appendChild(document.createTextNode(GLABEL[g.name] || g.name));
+      b.onclick = function () { openResults('', { group: g.name }, GLABEL[g.name] || g.name, 'home'); };
+      t.appendChild(b);
+    });
+  }
+  $('toSearch').onclick = function () { openResults('', {}, 'Cari barang', 'home'); };
+  $('toDash').onclick = function () { renderDash(statsData); show('dash'); };
+  $('backDash').onclick = function () { show('home'); };
+
+  /* ---------- dashboard ---------- */
+  function bars(title, items, opts) {
+    opts = opts || {};
+    var box = el('div'); box.appendChild(el('h2', '', title));
+    if (!items.length) { box.appendChild(el('div', 'note', 'Belum ada data.')); return box; }
+    var max = 0; items.forEach(function (i) { if (i.count > max) max = i.count; });
+    items.forEach(function (i) {
+      var r = el('div', 'row' + (i.tap ? ' tap' : ''));
+      r.appendChild(el('span', 'lb', i.label));
+      var tr = el('span', 'tr'); var fl = el('span', 'fl' + (i.cls ? ' ' + i.cls : ''));
+      fl.style.width = (max ? Math.max(2, Math.round(i.count / max * 100)) : 0) + '%'; tr.appendChild(fl);
+      r.appendChild(tr); r.appendChild(el('span', 'ct', i.count));
+      if (i.tap) r.onclick = i.tap;
+      box.appendChild(r);
+    });
+    return box;
+  }
+
+  function stacked(g) {
+    var r = el('div', 'row tap');
+    r.appendChild(el('span', 'lb', GLABEL[g.name] || g.name));
+    var tr = el('span', 'tr');
+    [['Ready', 'f-Ready'], ['Belum siap', 'f-Belum'], ['Rusak', 'f-Rusak'], ['Belum dicek', 'f-none']].forEach(function (k) {
+      var n = g[k[0]]; if (!n || !g.count) return;
+      var seg = el('span', 'fl ' + k[1]); seg.style.width = (n / g.count * 100) + '%'; seg.title = k[0] + ': ' + n; tr.appendChild(seg);
+    });
+    r.appendChild(tr); r.appendChild(el('span', 'ct', g.count));
+    r.onclick = function () { openResults('', { group: g.name }, GLABEL[g.name] || g.name, 'dash'); };
+    return r;
+  }
+
+  function renderDash(s) {
+    var d = $('dashBody'); d.textContent = '';
+    var rd = [['Ready', 'Siap pakai', 'f-Ready'], ['Belum siap', 'Belum siap', 'f-Belum'], ['Rusak', 'Rusak', 'f-Rusak'], ['Belum dicek', 'Belum dicek', 'f-none']];
+    d.appendChild(bars('Kondisi semua barang', rd.map(function (k) {
+      return { label: k[1], count: s.readiness[k[0]], cls: k[2], tap: function () { openResults('', { readiness: k[0] }, k[1], 'dash'); } };
+    })));
+
+    var gbox = el('div'); gbox.appendChild(el('h2', '', 'Per kelompok barang'));
+    var lg = el('div', 'legend');
+    [['f-Ready', 'Siap pakai'], ['f-Belum', 'Belum siap'], ['f-Rusak', 'Rusak'], ['f-none', 'Belum dicek']].forEach(function (k) {
+      var sp = el('span'); var i = el('i', k[0]); sp.appendChild(i); sp.appendChild(document.createTextNode(k[1])); lg.appendChild(sp);
+    });
+    gbox.appendChild(lg);
+    s.groups.forEach(function (g) { gbox.appendChild(stacked(g)); });
+    d.appendChild(gbox);
+
+    d.appendChild(bars('Mesin Besar: jenis mesin', s.machineCats.map(function (c) {
+      return { label: c.label, count: c.count, tap: function () { openResults('', { group: 'Mesin Besar', category: c.label }, c.label, 'dash'); } };
+    })));
+    d.appendChild(bars('Boiler: kapasitas uap', s.boilerCap));
+    d.appendChild(bars('Boiler: bahan bakar', s.boilerFuel));
+    d.appendChild(bars('Motor & Pompa: jenis', s.motorKinds));
+    d.appendChild(bars('Motor: daya', s.motorPower));
+    d.appendChild(bars('Valve & Pipa: ukuran', s.valveSizes));
+    d.appendChild(bars('Valve & Pipa: jenis terbanyak', s.valveTypes));
+    d.appendChild(bars('Lokasi barang', s.locations.map(function (l) {
+      var known = l.label !== 'Lokasi belum diketahui';
+      return { label: known ? locName(l.label) : l.label, count: l.count, tap: known ? function () { openResults('', { location: l.label }, locName(l.label), 'dash'); } : null };
+    })));
+    if (s.review) d.appendChild(el('div', 'note', 'Data yang masih perlu dicek admin: ' + s.review + ' barang.'));
+  }
+
+  /* ---------- cari / hasil ---------- */
+  function openResults(text, f, label, from) {
+    filt = f || {}; prevView = from || 'home';
+    readiness = filt.readiness || '';
+    setSeg(readiness);
+    $('q2').value = text;
+    $('crumb').textContent = label;
+    show('results');
+    if (text || filt.group || filt.category || filt.location || filt.readiness) run();
+    else { $('status').textContent = 'Ketik kata kunci lalu tekan CARI.'; $('list').textContent = ''; setTimeout(function () { $('q2').focus(); }, 50); }
+  }
+  function setSeg(r) {
+    Array.prototype.forEach.call(document.querySelectorAll('#seg button'), function (c) { c.classList.toggle('on', c.getAttribute('data-r') === r); });
+  }
+  $('back').onclick = function () { $('list').textContent = ''; $('status').textContent = ''; show(prevView); };
+  $('go2').onclick = run;
+  $('q2').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  $('seg').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    readiness = b.getAttribute('data-r'); setSeg(readiness); run();
+  };
+
+  function run() {
+    $('status').textContent = 'Sedang mencari...';
+    $('list').textContent = '';
+    google.script.run.withSuccessHandler(render)
+      .withFailureHandler(function () { $('status').textContent = 'Gagal terhubung. Coba lagi.'; })
+      .search($('q2').value, pass, { readiness: readiness, group: filt.group || '', category: filt.category || '', location: filt.location || '' });
+  }
+
+  function render(res) {
+    var list = $('list'); list.textContent = '';
+    if (!res.ok) { savePass('', false); pass = ''; show('gate'); $('err').textContent = res.error; return; }
+    if (res.hint) { $('status').textContent = 'Ketik kata kunci, atau pilih dari Beranda.'; return; }
+    if (res.total === 0) { $('status').textContent = 'Tidak ada barang yang cocok. Coba kata lain, atau tekan Kembali.'; return; }
+    $('status').textContent = res.total > res.shown
+      ? 'Ada ' + res.total + ' barang. Ditampilkan ' + res.shown + ' pertama. Ketik lebih spesifik untuk mempersempit.'
+      : 'Ada ' + res.total + ' barang.';
+    res.results.forEach(function (r) { list.appendChild(card(r)); });
+  }
+
+  function line(label, value) {
+    var d = el('div', 'line'); d.appendChild(el('b', '', label)); d.appendChild(document.createTextNode(value)); return d;
+  }
+
+  function card(r) {
+    var c = el('div', 'card');
+    var bcls = r.readiness === 'Ready' ? 'b-Ready' : r.readiness === 'Belum siap' ? 'b-Belum' : r.readiness === 'Rusak' ? 'b-Rusak' : 'b-none';
+    var btxt = r.readiness === 'Ready' ? 'Siap pakai' : (r.readiness || 'Status belum dicek');
+    c.appendChild(el('div', 'badge ' + bcls, btxt));
+    c.appendChild(el('div', 'name', r.name));
+    if (r.type) c.appendChild(line('Jenis:', r.type));
+    if (r.size) c.appendChild(line('Ukuran:', r.size + ' inci'));
+    if (r.steam) c.appendChild(line('Kapasitas:', r.steam + ' ton uap/jam'));
+    if (r.power) c.appendChild(line('Daya:', r.power + ' kW'));
+    if (r.inlet || r.outlet) c.appendChild(line('Inlet/Outlet:', (r.inlet || '?') + ' / ' + (r.outlet || '?') + ' inci'));
+    if (r.flow) c.appendChild(line('Debit:', r.flow + ' m³/jam'));
+    if (r.head) c.appendChild(line('Head:', r.head + ' m'));
+    if (r.fuel) c.appendChild(line('Bahan bakar:', r.fuel));
+    if (r.qty) c.appendChild(line('Jumlah:', r.qty));
+    if (r.location) c.appendChild(line('Lokasi:', locName(r.location)));
+    if (r.stage) c.appendChild(line('Tahap:', r.stage));
+    if (r.spec) c.appendChild(el('div', 'spec', r.spec));
+    if (r.photo) { var a = el('a', 'foto', 'Lihat foto'); a.href = r.photo; a.target = '_blank'; a.rel = 'noopener'; c.appendChild(a); }
+    c.appendChild(el('div', 'code', 'Kode: ' + r.id + '  ·  ' + r.group));
+    return c;
+  }
+</script>
+</body>
+</html>

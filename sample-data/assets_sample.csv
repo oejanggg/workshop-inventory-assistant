@@ -1,0 +1,47 @@
+asset_id,source_group,category,type,name,year_made,serial_no,country,qty,unit,location_code,readiness,stage,is_complete,owner_status,steam_capacity_tph,max_pressure_bar,fuel,size_inch,power_kw,pump_inlet_in,pump_outlet_in,flow_m3h,head_m,part_number,compatible_with,documents,photo_url,old_id,notes,spec_text,review_flags,is_active,last_seen
+ACME-MSN-001,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 1,,,,1,unit,GD-DEPAN,Ready,,,,3,12,Solar,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-002,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 2,,,,1,unit,GD-DALAM,Ready,,,,2,12,Solar,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-003,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 3,,,,1,unit,DEPAN-KANTOR,Ready,,,,0.5,8,Gas,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-004,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 4,,,,1,unit,GD-DEPAN,Ready,,,,1,8,multi,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-005,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 5,,,,1,unit,GD-DEPAN,Ready,,,,5,8,Solar,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-006,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 6,,,,1,unit,DEPAN-KANTOR,Ready,,,,5,12,Gas,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-007,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 7,,,,1,unit,GD-DALAM,Ready,,,,0.5,12,Solar,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-008,Mesin Besar,Boiler,Fire-tube boiler,Sample boiler 8,,,,1,unit,GD-DEPAN,Rusak,,,,1,12,Solar,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-009,Mesin Besar,Burner,Burner,Sample burner 9,,,,1,unit,DEPAN-KANTOR,Belum siap,,,,,,,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-010,Mesin Besar,Burner,Burner,Sample burner 10,,,,1,unit,DEPAN-KANTOR,Ready,,,,,,,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-011,Mesin Besar,Burner,Burner,Sample burner 11,,,,1,unit,GD-DALAM,Ready,,,,,,,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MSN-012,Mesin Besar,Burner,Burner,Sample burner 12,,,,1,unit,GD-DEPAN,Ready,,,,,,,,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-001,Motor & Pompa,Motor,Motor listrik,Sample motor brand Gamma 1,,,,1,unit,DEPAN-KANTOR,Ready,,,,,,,,37,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-002,Motor & Pompa,Motor,Motor listrik,Sample motor brand Alpha 2,,,,1,unit,DEPAN-KANTOR,Ready,,,,,,,,22,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-003,Motor & Pompa,Motor,Motor listrik,Sample motor brand Gamma 3,,,,1,unit,DEPAN-KANTOR,Rusak,,,,,,,,11,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-004,Motor & Pompa,Motor,Motor listrik,Sample motor brand Beta 4,,,,1,unit,DEPAN-KANTOR,Rusak,,,,,,,,11,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-005,Motor & Pompa,Motor,Motor listrik,Sample motor brand Beta 5,,,,1,unit,GD-DALAM,Ready,,,,,,,,55,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-006,Motor & Pompa,Motor,Motor listrik,Sample motor brand Alpha 6,,,,1,unit,GD-DALAM,Belum siap,,,,,,,,37,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-007,Motor & Pompa,Motor,Motor listrik,Sample motor brand Beta 7,,,,1,unit,GD-DEPAN,Rusak,,,,,,,,11,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-008,Motor & Pompa,Motor,Motor listrik,Sample motor brand Gamma 8,,,,1,unit,GD-DALAM,Ready,,,,,,,,37,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-009,Motor & Pompa,Motor,Motor listrik,Sample motor brand Beta 9,,,,1,unit,GD-DALAM,Belum siap,,,,,,,,5.5,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-010,Motor & Pompa,Motor,Motor listrik,Sample motor brand Beta 10,,,,1,unit,GD-DEPAN,Ready,,,,,,,,55,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-011,Motor & Pompa,Motor,Motor listrik,Sample motor brand Alpha 11,,,,1,unit,DEPAN-KANTOR,Belum siap,,,,,,,,11,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-012,Motor & Pompa,Motor,Motor listrik,Sample motor brand Gamma 12,,,,1,unit,GD-DEPAN,Rusak,,,,,,,,37,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-013,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 13,,,,1,unit,GD-DEPAN,Ready,,,,,,,,3,3,2,8,30,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-014,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 14,,,,1,unit,DEPAN-KANTOR,Belum siap,,,,,,,,15,3,3,45,55,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-015,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 15,,,,1,unit,GD-DEPAN,Ready,,,,,,,,15,3,1.5,8,40,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-016,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 16,,,,1,unit,GD-DALAM,Ready,,,,,,,,11,2,3,17,40,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-017,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 17,,,,1,unit,GD-DEPAN,Rusak,,,,,,,,3,2,2,45,55,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-MTR-018,Motor & Pompa,Pompa,Pompa dengan motor listrik,Sample pump 18,,,,1,unit,GD-DEPAN,Ready,,,,,,,,15,4,2,45,40,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-001,Valve & Piping,Valve,Ball valve,Sample valve 1,,,,4,pcs,GD-DALAM,Ready,,,,,,,1,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-002,Valve & Piping,Valve,Gate valve,Sample valve 2,,,,2,pcs,GD-DALAM,Ready,,,,,,,1,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-003,Valve & Piping,Valve,Check valve,Sample valve 3,,,,5,pcs,GD-DALAM,Belum siap,,,,,,,3,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-004,Valve & Piping,Valve,Gate valve,Sample valve 4,,,,2,pcs,GD-DEPAN,Belum siap,,,,,,,6,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-005,Valve & Piping,Valve,Ball valve,Sample valve 5,,,,3,pcs,GD-DALAM,Ready,,,,,,,4,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-006,Valve & Piping,Valve,Ball valve,Sample valve 6,,,,5,pcs,GD-DEPAN,Rusak,,,,,,,4,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-007,Valve & Piping,Valve,Check valve,Sample valve 7,,,,1,pcs,GD-DEPAN,Rusak,,,,,,,1,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-008,Valve & Piping,Valve,Gate valve,Sample valve 8,,,,1,pcs,GD-DALAM,Rusak,,,,,,,2,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-009,Valve & Piping,Valve,Gate valve,Sample valve 9,,,,3,pcs,DEPAN-KANTOR,Ready,,,,,,,1,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-010,Valve & Piping,Valve,Gate valve,Sample valve 10,,,,5,pcs,GD-DALAM,Ready,,,,,,,3,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-011,Valve & Piping,Valve,Ball valve,Sample valve 11,,,,1,pcs,GD-DALAM,Ready,,,,,,,6,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-012,Valve & Piping,Valve,Check valve,Sample valve 12,,,,2,pcs,DEPAN-KANTOR,Belum siap,,,,,,,3,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-013,Valve & Piping,Valve,Ball valve,Sample valve 13,,,,3,pcs,GD-DEPAN,Ready,,,,,,,1,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-014,Valve & Piping,Valve,Check valve,Sample valve 14,,,,4,pcs,GD-DEPAN,Rusak,,,,,,,3,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-015,Valve & Piping,Valve,Gate valve,Sample valve 15,,,,2,pcs,GD-DALAM,Belum siap,,,,,,,8,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
+ACME-SPR-016,Valve & Piping,Valve,Check valve,Sample valve 16,,,,4,pcs,DEPAN-KANTOR,Ready,,,,,,,6,,,,,,,,,,,,Fictional sample record,,1,2026-11-28
